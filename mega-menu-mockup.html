@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAW Mega Menu Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    background: #f5f5f5;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: #1a1a1a;
+    color: #ccc;
+    font-size: 12px;
+    padding: 6px 0;
+  }
+  .top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-bar a { color: #ccc; text-decoration: none; }
+  .top-bar a:hover { color: #fff; }
+  .top-bar .phone { color: #e21902; font-weight: 700; }
+
+  /* ── HEADER ── */
+  .header {
+    background: #fff;
+    padding: 12px 0;
+    border-bottom: 3px solid #e21902;
+    position: relative;
+    z-index: 1000;
+  }
+  .header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo span { color: #e21902; }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .search-box {
+    display: flex;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .search-box input {
+    border: none;
+    padding: 8px 14px;
+    font-size: 14px;
+    width: 280px;
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+  }
+  .search-box button {
+    background: #e21902;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .header-icon {
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .header-icon:hover { color: #e21902; }
+
+  /* ── NAV BAR ── */
+  .nav-bar {
+    background: #2d2d2d;
+    position: relative;
+    z-index: 999;
+  }
+  .nav-bar .container {
+    display: flex;
+    align-items: stretch;
+  }
+  .nav-item {
+    position: relative;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 13px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 3px solid transparent;
+    letter-spacing: 0.2px;
+  }
+  .nav-item:hover,
+  .nav-item.active {
+    background: #3d3d3d;
+    border-bottom-color: #e21902;
+  }
+  .nav-item .arrow {
+    font-size: 8px;
+    transition: transform 0.2s;
+  }
+  .nav-item:hover .arrow,
+  .nav-item.active .arrow {
+    transform: rotate(180deg);
+  }
+  .nav-item.offers { color: #ffcc00; }
+
+  /* ── MEGA MENU PANEL ── */
+  .mega-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 990;
+  }
+  .mega-overlay.show { display: block; }
+
+  .mega-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    z-index: 1000;
+    border-top: 3px solid #e21902;
+    animation: megaSlide 0.2s ease-out;
+  }
+  @keyframes megaSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .mega-menu.show { display: block; }
+
+  .mega-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 32px;
+  }
+
+  /* Title row */
+  .mega-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e21902;
+  }
+  .mega-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e21902;
+  }
+  .mega-view-all {
+    display: inline-block;
+    padding: 6px 18px;
+    background: #e21902;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.15s;
+  }
+  .mega-view-all:hover { background: #c01500; }
+
+  /* Column grid */
+  .mega-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 32px;
+  }
+
+  /* Each category group */
+  .mega-group {}
+  .mega-group-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #333;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eee;
+  }
+  .mega-group-title a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.12s;
+  }
+  .mega-group-title a:hover { color: #e21902; }
+  .mega-group ul {
+    list-style: none;
+  }
+  .mega-group ul li a {
+    display: block;
+    padding: 4px 0;
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.12s;
+  }
+  .mega-group ul li a:hover {
+    color: #e21902;
+  }
+
+  /* ── ALSO IN / MORE ROW (standalone items) ── */
+  .mega-also {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+  }
+  .mega-also-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+  }
+  .mega-also-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .mega-also-links a {
+    display: inline-block;
+    padding: 5px 14px;
+    background: #f5f5f5;
+    color: #444;
+    text-decoration: none;
+    font-size: 12.5px;
+    border-radius: 4px;
+    transition: all 0.12s;
+    border: 1px solid #eee;
+  }
+  .mega-also-links a:hover {
+    background: #e21902;
+    color: #fff;
+    border-color: #e21902;
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── HERO / PLACEHOLDER ── */
+  .hero {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .hero-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #e21902 100%);
+    border-radius: 8px;
+    padding: 60px 50px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hero-banner p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    max-width: 500px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: rgba(0,149,31,1);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 14px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    transition: background 0.15s;
+  }
+  .hero-btn:hover { background: rgba(0,130,25,1); }
+  .mockup-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #e21902;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div>Sales &amp; Technical Advice: <a href="#" class="phone">+44 (0) 1752 936 028</a></div>
+    <div style="display:flex; gap:16px;">
+      <a href="#">Delivery</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="container">
+    <a href="#" class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#e21902" stroke-width="2"/><path d="M8 18 L14 8 L20 18" stroke="#e21902" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19" r="2" fill="#e21902"/></svg>
+      Welding <span>&amp; Welder</span>
+    </a>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Search products...">
+        <button>&#128269;</button>
+      </div>
+      <a href="#" class="header-icon">&#128100; Account</a>
+      <a href="#" class="header-icon">&#128722; Basket (0)</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV BAR -->
+<div class="nav-bar" id="navBar">
+  <div class="container">
+    <a class="nav-item" data-menu="welding-machines">Welding Machines <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="welding-consumables">Welding Consumables <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="gas-equipment">Gas Equipment <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="fume-extraction">Fume Extraction <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="welding-safety">Safety &amp; PPE <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="pipe-tools">Pipe Tools <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="air-tools">Air Tools <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="workshop">Workshop Equipment <span class="arrow">&#9660;</span></a>
+    <a class="nav-item" data-menu="brands">Brands</a>
+    <a class="nav-item offers" data-menu="offers">Offers &amp; Deals</a>
+  </div>
+
+  <!-- WELDING MACHINES -->
+  <div class="mega-menu" id="menu-welding-machines">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Welding Machines</div>
+        <a href="#" class="mega-view-all">View All Welding Machines &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Plasma Cutters</a></div>
+          <ul>
+            <li><a href="#">Plasma Machines</a></li>
+            <li><a href="#">Plasma Torch Spares</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Spot Welders</a></div>
+          <ul>
+            <li><a href="#">Pedestal Spot Welders</a></li>
+            <li><a href="#">Portable Spot Welders</a></li>
+            <li><a href="#">Spot Welding Electrodes</a></li>
+            <li><a href="#">Spot Welding Accessories</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Welder Generators</a></div>
+          <ul>
+            <li><a href="#">Generators</a></li>
+            <li><a href="#">Lighting Towers</a></li>
+            <li><a href="#">Spares &amp; Accessories</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Oxy-Fuel Equipment</a></div>
+          <ul>
+            <li><a href="#">Cutting &amp; Welding Sets</a></li>
+            <li><a href="#">Oxy-Fuel Torches</a></li>
+            <li><a href="#">Oxy-Fuel Nozzles</a></li>
+            <li><a href="#">Cutting Guides</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Welding Machines</div>
+        <div class="mega-also-links">
+          <a href="#">MIG Welders</a>
+          <a href="#">TIG Welders</a>
+          <a href="#">MMA / Arc Welders</a>
+          <a href="#">Multi-Process</a>
+          <a href="#">Stud Welders</a>
+          <a href="#">Gas Cutting Machines</a>
+          <a href="#">Laser Welding</a>
+          <a href="#">Weld Cleaning Equipment</a>
+          <a href="#">Tungsten Grinders</a>
+          <a href="#">Plate Bevellers</a>
+          <a href="#">Water Coolers</a>
+          <a href="#">Thermal Spray</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELDING CONSUMABLES -->
+  <div class="mega-menu" id="menu-welding-consumables">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Welding Consumables</div>
+        <a href="#" class="mega-view-all">View All Consumables &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">MIG Wire</a></div>
+          <ul>
+            <li><a href="#">Mild Steel</a></li>
+            <li><a href="#">Stainless Steel</a></li>
+            <li><a href="#">Aluminium</a></li>
+            <li><a href="#">Flux Cored</a></li>
+            <li><a href="#">Brazing</a></li>
+            <li><a href="#">Hard Facing</a></li>
+            <li><a href="#">Bulk</a></li>
+            <li><a href="#">Copper Free</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">MIG Torches &amp; Parts</a></div>
+          <ul>
+            <li><a href="#">Euro Connection Torches</a></li>
+            <li><a href="#">MIG Nozzles</a></li>
+            <li><a href="#">MIG Liners</a></li>
+            <li><a href="#">Contact Tips</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">TIG Filler Rods</a></div>
+          <ul>
+            <li><a href="#">Mild Steel</a></li>
+            <li><a href="#">Stainless Steel</a></li>
+            <li><a href="#">Aluminium</a></li>
+            <li><a href="#">Nickel Alloy</a></li>
+            <li><a href="#">Copper Nickel</a></li>
+            <li><a href="#">Titanium</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">TIG Torches &amp; Parts</a></div>
+          <ul>
+            <li><a href="#">TIG Torch Consumables</a></li>
+            <li><a href="#">TIG Torch Adaptors</a></li>
+            <li><a href="#">Gas Lenses</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">MMA Electrodes</a></div>
+          <ul>
+            <li><a href="#">Mild Steel</a></li>
+            <li><a href="#">Stainless Steel</a></li>
+            <li><a href="#">Hard Surfacing</a></li>
+            <li><a href="#">Cast Iron</a></li>
+            <li><a href="#">Cutting &amp; Gouging</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Oxy-Fuel Rods</a></div>
+          <ul>
+            <li><a href="#">Brazing Rods</a></li>
+            <li><a href="#">Silver Solder</a></li>
+            <li><a href="#">Copper Phosphorus</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Welding Cable</a></div>
+          <ul>
+            <li><a href="#">Cable Sets</a></li>
+            <li><a href="#">Plugs &amp; Sockets</a></li>
+            <li><a href="#">Cable Lugs</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Welding Chemicals</a></div>
+          <ul>
+            <li><a href="#">Anti-Spatter</a></li>
+            <li><a href="#">NDT Products</a></li>
+            <li><a href="#">Leak Detection</a></li>
+            <li><a href="#">Pickling Agents</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Weld Backing</a></div>
+          <ul>
+            <li><a href="#">Ceramic Backing Strips</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Arc-Air Gouging</a></div>
+          <ul>
+            <li><a href="#">Gouging Torches</a></li>
+            <li><a href="#">Gouging Carbons</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Consumables</div>
+        <div class="mega-also-links">
+          <a href="#">Tungsten Electrodes</a>
+          <a href="#">Submerged Arc</a>
+          <a href="#">Electrode Holders &amp; Earth Clamps</a>
+          <a href="#">Disposable Gas Cylinders</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAS EQUIPMENT -->
+  <div class="mega-menu" id="menu-gas-equipment">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Gas Equipment</div>
+        <a href="#" class="mega-view-all">View All Gas Equipment &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Gas Regulators</a></div>
+          <ul>
+            <li><a href="#">Inert Gas</a></li>
+            <li><a href="#">Oxygen</a></li>
+            <li><a href="#">Fuel Gas</a></li>
+            <li><a href="#">CO2</a></li>
+            <li><a href="#">High Pressure</a></li>
+            <li><a href="#">Regulator Spares</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Gas Hoses</a></div>
+          <ul>
+            <li><a href="#">Oxy-Fuel Hoses</a></li>
+            <li><a href="#">Shielding Gas Hoses</a></li>
+            <li><a href="#">High Pressure Hoses</a></li>
+            <li><a href="#">Hose Reels</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Manifold Panels</a></div>
+          <ul>
+            <li><a href="#">Auto Changeover</a></li>
+            <li><a href="#">Manual Changeover</a></li>
+            <li><a href="#">Manifold Parts</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Cylinder Storage &amp; Handling</a></div>
+          <ul>
+            <li><a href="#">Cylinder Trolleys</a></li>
+            <li><a href="#">Cylinder Cages</a></li>
+            <li><a href="#">Cylinder Brackets</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Gas Fittings</a></div>
+          <ul>
+            <li><a href="#">Cylinder Fittings</a></li>
+            <li><a href="#">Hose Fittings</a></li>
+            <li><a href="#">Regulator Fittings</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Gas Flow Components</a></div>
+          <ul>
+            <li><a href="#">Flashback Arrestors</a></li>
+            <li><a href="#">Flowmeters &amp; Economisers</a></li>
+            <li><a href="#">Gas Heaters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Gas Equipment</div>
+        <div class="mega-also-links">
+          <a href="#">Outlet Points &amp; Panels</a>
+          <a href="#">Gas Alarm Panels</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUME EXTRACTION -->
+  <div class="mega-menu" id="menu-fume-extraction">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Fume Extraction</div>
+        <a href="#" class="mega-view-all">View All Fume Extraction &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Fume Extraction Spares</a></div>
+          <ul>
+            <li><a href="#">Hoses &amp; Nozzles</a></li>
+            <li><a href="#">Fans</a></li>
+            <li><a href="#">Lighting &amp; Start-Stop</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">Browse Fume Extraction</div>
+        <div class="mega-also-links">
+          <a href="#">Mobile Extractors</a>
+          <a href="#">Static Filter Units</a>
+          <a href="#">Filter Tables</a>
+          <a href="#">Bench Top Extractors</a>
+          <a href="#">Hi-Vacuum Extraction</a>
+          <a href="#">Central Extraction Systems</a>
+          <a href="#">On-Torch Extraction</a>
+          <a href="#">Extraction Arms &amp; Hoods</a>
+          <a href="#">Replacement Filters</a>
+          <a href="#">Air Purifying Systems</a>
+          <a href="#">Air Quality Monitoring</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELDING SAFETY & PPE -->
+  <div class="mega-menu" id="menu-welding-safety">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Safety &amp; PPE</div>
+        <a href="#" class="mega-view-all">View All Safety &amp; PPE &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Respirators &amp; Air-Fed</a></div>
+          <ul>
+            <li><a href="#">Respirator Masks</a></li>
+            <li><a href="#">Air-Fed Face Shields</a></li>
+            <li><a href="#">PAPR Systems</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Welding Clothing</a></div>
+          <ul>
+            <li><a href="#">Jackets</a></li>
+            <li><a href="#">Overalls</a></li>
+            <li><a href="#">Trousers</a></li>
+            <li><a href="#">Aprons</a></li>
+            <li><a href="#">Capes &amp; Sleeves</a></li>
+            <li><a href="#">Caps &amp; Balaclavas</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Screens &amp; Curtains</a></div>
+          <ul>
+            <li><a href="#">Curtain Frames</a></li>
+            <li><a href="#">Strip Curtains</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Safety &amp; PPE</div>
+        <div class="mega-also-links">
+          <a href="#">Welding Helmets</a>
+          <a href="#">Welding Helmet Spares</a>
+          <a href="#">Welding Masks</a>
+          <a href="#">Goggles &amp; Spectacles</a>
+          <a href="#">Safety Visors</a>
+          <a href="#">Welding Gloves &amp; Gauntlets</a>
+          <a href="#">Blankets &amp; Mats</a>
+          <a href="#">Tents &amp; Shelters</a>
+          <a href="#">Fire Protection</a>
+          <a href="#">Spill Containment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIPE TOOLS -->
+  <div class="mega-menu" id="menu-pipe-tools">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Pipe Tools</div>
+        <a href="#" class="mega-view-all">View All Pipe Tools &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Pipe Stands</a></div>
+          <ul>
+            <li><a href="#">Roller Stands</a></li>
+            <li><a href="#">V-Head Stands</a></li>
+            <li><a href="#">Pipe Rotators</a></li>
+            <li><a href="#">Pipe Conveyors</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Pipe Cutting</a></div>
+          <ul>
+            <li><a href="#">Pipe Saws</a></li>
+            <li><a href="#">Pipe Bevelling Machines</a></li>
+            <li><a href="#">Pipe Cutting Machines</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Pipe Welding Clamps</a></div>
+          <ul>
+            <li><a href="#">Chain Pipe Clamps</a></li>
+            <li><a href="#">Spider Clamps</a></li>
+            <li><a href="#">Alignment Clamps</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Pipe Purging</a></div>
+          <ul>
+            <li><a href="#">Purge Monitors</a></li>
+            <li><a href="#">Double Seal Systems</a></li>
+            <li><a href="#">Inflatable Purge Bags</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Pipe Measuring &amp; Marking</a></div>
+          <ul>
+            <li><a href="#">Contour Markers</a></li>
+            <li><a href="#">Flange Pins</a></li>
+            <li><a href="#">Pipe Centering Heads</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Pipe Tools</div>
+        <div class="mega-also-links">
+          <a href="#">Pipe Accessories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AIR TOOLS -->
+  <div class="mega-menu" id="menu-air-tools">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Air Tools</div>
+        <a href="#" class="mega-view-all">View All Air Tools &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Air Compressors</a></div>
+          <ul>
+            <li><a href="#">Belt Driven</a></li>
+            <li><a href="#">Screw Compressors</a></li>
+            <li><a href="#">Petrol Compressors</a></li>
+            <li><a href="#">Direct Drive</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Pneumatic Tools</a></div>
+          <ul>
+            <li><a href="#">Impact Wrenches</a></li>
+            <li><a href="#">Die Grinders</a></li>
+            <li><a href="#">Air Drills</a></li>
+            <li><a href="#">Air Sanders</a></li>
+            <li><a href="#">Needle Scalers</a></li>
+            <li><a href="#">Paint Spray Guns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Air Tools</div>
+        <div class="mega-also-links">
+          <a href="#">Air Tool Accessories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSHOP EQUIPMENT -->
+  <div class="mega-menu" id="menu-workshop">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Workshop Equipment</div>
+        <a href="#" class="mega-view-all">View All Workshop Equipment &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Welding Benches &amp; Tables</a></div>
+          <ul>
+            <li><a href="#">Heavy Duty Benches</a></li>
+            <li><a href="#">Stainless Steel Benches</a></li>
+            <li><a href="#">Mobile Benches</a></li>
+            <li><a href="#">Welding Fixture Tables</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Magnets &amp; Clamps</a></div>
+          <ul>
+            <li><a href="#">Fixed Angle</a></li>
+            <li><a href="#">Variable Angle</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Abrasives</a></div>
+          <ul>
+            <li><a href="#">Flap Discs</a></li>
+            <li><a href="#">Cutting Discs</a></li>
+            <li><a href="#">Grinding Discs</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Marking &amp; Measuring</a></div>
+          <ul>
+            <li><a href="#">Temperature Indicator Pens</a></li>
+            <li><a href="#">Welding Gauges</a></li>
+            <li><a href="#">Hand Tools</a></li>
+          </ul>
+        </div>
+        <div class="mega-group">
+          <div class="mega-group-title"><a href="#">Metal Saws &amp; Drills</a></div>
+          <ul>
+            <li><a href="#">Circular Saws</a></li>
+            <li><a href="#">Magnetic Drills</a></li>
+            <li><a href="#">Broaching Cutters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mega-also">
+        <div class="mega-also-title">More in Workshop Equipment</div>
+        <div class="mega-also-links">
+          <a href="#">Tool Balancers</a>
+          <a href="#">Tool Kits &amp; Cabinets</a>
+          <a href="#">Cable Reels</a>
+          <a href="#">Electrode Ovens &amp; Quivers</a>
+          <a href="#">Maintenance Products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDS -->
+  <div class="mega-menu" id="menu-brands">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title">Shop by Brand</div>
+        <a href="#" class="mega-view-all">View All Brands &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">ESAB</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Lincoln Electric</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Miller</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Fronius</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Kemppi</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Parweld</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Bohler</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Hypertherm</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">3M</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Nederman</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFERS & DEALS -->
+  <div class="mega-menu" id="menu-offers">
+    <div class="mega-inner">
+      <div class="mega-title-row">
+        <div class="mega-title" style="color:#ffcc00;">Offers &amp; Deals</div>
+        <a href="#" class="mega-view-all">View All Offers &rarr;</a>
+      </div>
+      <div class="mega-columns">
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Clearance Lines</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Bundle Deals</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Seasonal Offers</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">New Arrivals</a></div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /nav-bar -->
+
+<!-- OVERLAY -->
+<div class="mega-overlay" id="megaOverlay"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-banner">
+    <h1>Professional Welding Equipment</h1>
+    <p>The UK's leading supplier of welding machines, consumables, gas equipment and workshop essentials.</p>
+    <a href="#" class="hero-btn">Shop Now</a>
+  </div>
+</div>
+
+<div class="mockup-badge">MEGA MENU MOCKUP</div>
+
+<script>
+(function() {
+  const navItems = document.querySelectorAll('.nav-item');
+  const overlay = document.getElementById('megaOverlay');
+  let activeMenu = null;
+  let closeTimer = null;
+
+  function openMenu(menuId) {
+    clearTimeout(closeTimer);
+    closeAll();
+    const menu = document.getElementById('menu-' + menuId);
+    if (!menu) return;
+    menu.classList.add('show');
+    overlay.classList.add('show');
+    activeMenu = menuId;
+    navItems.forEach(n => {
+      n.classList.toggle('active', n.dataset.menu === menuId);
+    });
+  }
+
+  function closeAll() {
+    document.querySelectorAll('.mega-menu').forEach(m => m.classList.remove('show'));
+    overlay.classList.remove('show');
+    navItems.forEach(n => n.classList.remove('active'));
+    activeMenu = null;
+  }
+
+  function scheduleClose() {
+    closeTimer = setTimeout(closeAll, 200);
+  }
+
+  function cancelClose() {
+    clearTimeout(closeTimer);
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      const menuId = item.dataset.menu;
+      if (menuId) openMenu(menuId);
+    });
+    item.addEventListener('mouseleave', scheduleClose);
+  });
+
+  document.querySelectorAll('.mega-menu').forEach(menu => {
+    menu.addEventListener('mouseenter', cancelClose);
+    menu.addEventListener('mouseleave', scheduleClose);
+  });
+
+  overlay.addEventListener('click', closeAll);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAll();
+  });
+})();
+</script>
+
+</body>
+</html>
