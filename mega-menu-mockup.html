@@ -230,40 +230,11 @@
     color: #e21902;
   }
 
-  /* ── ALSO IN / MORE ROW (standalone items) ── */
-  .mega-also {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid #eee;
-  }
-  .mega-also-title {
-    font-size: 12px;
-    font-weight: 700;
-    color: #999;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 10px;
-  }
-  .mega-also-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-  }
-  .mega-also-links a {
-    display: inline-block;
-    padding: 5px 14px;
-    background: #f5f5f5;
-    color: #444;
-    text-decoration: none;
-    font-size: 12.5px;
-    border-radius: 4px;
-    transition: all 0.12s;
-    border: 1px solid #eee;
-  }
-  .mega-also-links a:hover {
-    background: #e21902;
-    color: #fff;
-    border-color: #e21902;
+  /* Standalone groups (no children) */
+  .mega-group.standalone .mega-group-title {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
   }
 
   /* ── CONTAINER ── */
@@ -382,6 +353,10 @@
         <a href="#" class="mega-view-all">View All Welding Machines &rarr;</a>
       </div>
       <div class="mega-columns">
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">MIG Welders</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">TIG Welders</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">MMA / Arc Welders</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Multi-Process</a></div></div>
         <div class="mega-group">
           <div class="mega-group-title"><a href="#">Plasma Cutters</a></div>
           <ul>
@@ -398,6 +373,7 @@
             <li><a href="#">Spot Welding Accessories</a></li>
           </ul>
         </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Stud Welders</a></div></div>
         <div class="mega-group">
           <div class="mega-group-title"><a href="#">Welder Generators</a></div>
           <ul>
@@ -415,23 +391,13 @@
             <li><a href="#">Cutting Guides</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Welding Machines</div>
-        <div class="mega-also-links">
-          <a href="#">MIG Welders</a>
-          <a href="#">TIG Welders</a>
-          <a href="#">MMA / Arc Welders</a>
-          <a href="#">Multi-Process</a>
-          <a href="#">Stud Welders</a>
-          <a href="#">Gas Cutting Machines</a>
-          <a href="#">Laser Welding</a>
-          <a href="#">Weld Cleaning Equipment</a>
-          <a href="#">Tungsten Grinders</a>
-          <a href="#">Plate Bevellers</a>
-          <a href="#">Water Coolers</a>
-          <a href="#">Thermal Spray</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Gas Cutting Machines</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Laser Welding</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Weld Cleaning Equipment</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Tungsten Grinders</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Plate Bevellers</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Water Coolers</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Thermal Spray</a></div></div>
       </div>
     </div>
   </div>
@@ -526,6 +492,7 @@
             <li><a href="#">Ceramic Backing Strips</a></li>
           </ul>
         </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Tungsten Electrodes</a></div></div>
         <div class="mega-group">
           <div class="mega-group-title"><a href="#">Arc-Air Gouging</a></div>
           <ul>
@@ -533,15 +500,9 @@
             <li><a href="#">Gouging Carbons</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Consumables</div>
-        <div class="mega-also-links">
-          <a href="#">Tungsten Electrodes</a>
-          <a href="#">Submerged Arc</a>
-          <a href="#">Electrode Holders &amp; Earth Clamps</a>
-          <a href="#">Disposable Gas Cylinders</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Submerged Arc</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Electrode Holders &amp; Earth Clamps</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Disposable Gas Cylinders</a></div></div>
       </div>
     </div>
   </div>
@@ -606,13 +567,8 @@
             <li><a href="#">Gas Heaters</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Gas Equipment</div>
-        <div class="mega-also-links">
-          <a href="#">Outlet Points &amp; Panels</a>
-          <a href="#">Gas Alarm Panels</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Outlet Points &amp; Panels</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Gas Alarm Panels</a></div></div>
       </div>
     </div>
   </div>
@@ -625,6 +581,15 @@
         <a href="#" class="mega-view-all">View All Fume Extraction &rarr;</a>
       </div>
       <div class="mega-columns">
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Mobile Extractors</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Static Filter Units</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Filter Tables</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Bench Top Extractors</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Hi-Vacuum Extraction</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Central Extraction Systems</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">On-Torch Extraction</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Extraction Arms &amp; Hoods</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Replacement Filters</a></div></div>
         <div class="mega-group">
           <div class="mega-group-title"><a href="#">Fume Extraction Spares</a></div>
           <ul>
@@ -633,22 +598,8 @@
             <li><a href="#">Lighting &amp; Start-Stop</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">Browse Fume Extraction</div>
-        <div class="mega-also-links">
-          <a href="#">Mobile Extractors</a>
-          <a href="#">Static Filter Units</a>
-          <a href="#">Filter Tables</a>
-          <a href="#">Bench Top Extractors</a>
-          <a href="#">Hi-Vacuum Extraction</a>
-          <a href="#">Central Extraction Systems</a>
-          <a href="#">On-Torch Extraction</a>
-          <a href="#">Extraction Arms &amp; Hoods</a>
-          <a href="#">Replacement Filters</a>
-          <a href="#">Air Purifying Systems</a>
-          <a href="#">Air Quality Monitoring</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Air Purifying Systems</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Air Quality Monitoring</a></div></div>
       </div>
     </div>
   </div>
@@ -661,6 +612,11 @@
         <a href="#" class="mega-view-all">View All Safety &amp; PPE &rarr;</a>
       </div>
       <div class="mega-columns">
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Welding Helmets</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Welding Helmet Spares</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Welding Masks</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Goggles &amp; Spectacles</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Safety Visors</a></div></div>
         <div class="mega-group">
           <div class="mega-group-title"><a href="#">Respirators &amp; Air-Fed</a></div>
           <ul>
@@ -669,6 +625,7 @@
             <li><a href="#">PAPR Systems</a></li>
           </ul>
         </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Welding Gloves &amp; Gauntlets</a></div></div>
         <div class="mega-group">
           <div class="mega-group-title"><a href="#">Welding Clothing</a></div>
           <ul>
@@ -687,21 +644,10 @@
             <li><a href="#">Strip Curtains</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Safety &amp; PPE</div>
-        <div class="mega-also-links">
-          <a href="#">Welding Helmets</a>
-          <a href="#">Welding Helmet Spares</a>
-          <a href="#">Welding Masks</a>
-          <a href="#">Goggles &amp; Spectacles</a>
-          <a href="#">Safety Visors</a>
-          <a href="#">Welding Gloves &amp; Gauntlets</a>
-          <a href="#">Blankets &amp; Mats</a>
-          <a href="#">Tents &amp; Shelters</a>
-          <a href="#">Fire Protection</a>
-          <a href="#">Spill Containment</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Blankets &amp; Mats</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Tents &amp; Shelters</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Fire Protection</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Spill Containment</a></div></div>
       </div>
     </div>
   </div>
@@ -755,12 +701,7 @@
             <li><a href="#">Pipe Centering Heads</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Pipe Tools</div>
-        <div class="mega-also-links">
-          <a href="#">Pipe Accessories</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Pipe Accessories</a></div></div>
       </div>
     </div>
   </div>
@@ -793,12 +734,7 @@
             <li><a href="#">Paint Spray Guns</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Air Tools</div>
-        <div class="mega-also-links">
-          <a href="#">Air Tool Accessories</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Air Tool Accessories</a></div></div>
       </div>
     </div>
   </div>
@@ -851,16 +787,11 @@
             <li><a href="#">Broaching Cutters</a></li>
           </ul>
         </div>
-      </div>
-      <div class="mega-also">
-        <div class="mega-also-title">More in Workshop Equipment</div>
-        <div class="mega-also-links">
-          <a href="#">Tool Balancers</a>
-          <a href="#">Tool Kits &amp; Cabinets</a>
-          <a href="#">Cable Reels</a>
-          <a href="#">Electrode Ovens &amp; Quivers</a>
-          <a href="#">Maintenance Products</a>
-        </div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Tool Balancers</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Tool Kits &amp; Cabinets</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Cable Reels</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Electrode Ovens &amp; Quivers</a></div></div>
+        <div class="mega-group standalone"><div class="mega-group-title"><a href="#">Maintenance Products</a></div></div>
       </div>
     </div>
   </div>
